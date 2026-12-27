@@ -9,9 +9,23 @@ Add one SRD 5.2.1 monster or spell to the vault on demand. The SRD is a two-colu
 
 ## Step 1 — Check the vault first
 
-Find the vault root (the nearest ancestor folder containing `.obsidian/`) and the shared reference folder (normally `reference/` beside `campaigns/`). Settle the seat first (Read boundary, below); then read the vault's `CLAUDE.md` and the `.claude/rules/` files that seat may see: their conventions override the defaults below.
+A direct `dnd` dispatch of a clearly requested SRD import has the same task permissions as a standalone import, within all inherited limits. A `session-prep` or `session-log` offer requires a fresh affirmative instruction for the exact import. Preserve the caller's campaign and audience. Identify the campaign from the request or ask. Treat any router-supplied seat as context and enforce any inherited seat constraint. With authority for the scoped operation, read only the `seat` field of that campaign's `CLAUDE.md` as the first vault operation. If the field is missing, blank or unclear, the read cannot be scoped within the effective limits, or the field conflicts with the caller's stated seat or inherited seat constraint, ask and wait before any further probe. Use the resolved seat for this run. If it conflicts with an inherited seat constraint, stop.
 
-**Read boundary.** When a session skill on a player seat calls this one, keep to that seat's readable notes: search and open only the shared `reference/` folder and the notes the caller may read, and pass the shared `reference/` folder plus each readable note (a file) or wholly readable folder to the script with `--allow`; a folder that mixes readable and private notes is passed note by note. Called directly from a player seat, or when you can't tell the seat, ask which campaign and seat it is for and apply the same boundary. `--allow` only governs what may be named; `--out` must sit inside an `--allow-write` folder, which lists only places the seat may write. On a DM seat, neither is needed. The caller's **write** boundary comes along too, for every file this skill would touch: from a player seat, the unmodified SRD note may go into the shared `reference/` folder (it is public SRD text) and its reference index; a campaign variant or a note built from numbers the user supplies goes only where that seat may write (the user's own notes), and if there is no such place, stop and tell the user. A player seat never renames or relinks a campaign note (Step 4) or edits a note it may not write; it reports the problem instead.
+On either seat, intersect local grants with the caller's effective read, metadata and write limits separately. Preserve inherited denials, exact targets and narrower limits for every operation, including the seat check, rule discovery, checkpoints and verification. A later request, local instruction or approval within this run cannot widen those limits.
+
+On a player seat, campaign reads are limited to the user's own sheet and Prep, party-visible notes the character could know, and player-visible Log content in this campaign. Confirm that Prep belongs to the user before reading it. Exclude `module/`, DM-marked notes and other characters' private notes. Scoped reads and searches must exclude private content before returning results. The only other permitted reads are explicitly authorized shared `reference/`, player-visible campaign contract fields, and seat-safe vault instructions, imports and rules. Locate the vault root and reference destinations only through authorized paths. For the extractor, pass each authorized wholly readable folder or individual wholly readable file to `--allow`. Never pass a mixed folder or a file with restricted sections.
+
+After settling the seat, establish authority for each read, including path or metadata discovery, from explicit seat-safe grants in the request, an authorized handoff or already-authorized instructions. Ask when scope is unclear and wait before probing. Skip unauthorized paths without probing, including instruction files, imports and rule roots. Read the authorized vault-level `AGENTS.md` and `CLAUDE.md`, following each authorized import once, and honor their explicit required rule reads within the applicable boundary. No instruction, import, rule, contract or handoff may widen a player's read or write limits. For each required rule, including `layout.md`, use the authorized `.agents/rules/` copy first and the authorized `.claude/rules/` copy only when the first root is unauthorized or the rule is genuinely absent there. Check each rule independently. A broken link, unreadable file, invalid rule or unauthorized link target blocks the run. If a required rule is unavailable, stop before any write. Restoring the old-only rules therefore works when the new copies are absent.
+
+If a tool cannot restrict a read or edit to the authorized scope, stop that operation and ask for authorized input or access. Apply vault instructions and the selected rules over this skill's defaults. Use the campaign contract for local values, reading only authorized fields on either seat and only player-visible fields on a player seat. Honor the rule-root precedence when both copies differ. Stop and ask about any remaining instruction conflict before proceeding.
+
+`--allow` only governs what clashes the script may name. For a restricted seat, use both `--allow` and `--allow-write`. Make the write folder no broader than the authorized destination and verify the exact output note is authorized before invoking the script. For a handoff, intersect the vault's permissions with all inherited limits. Use the layout for destinations and the index.
+
+For an import offered by `session-prep` or `session-log`, on either seat write only the explicitly authorized unmodified public SRD note and, if separately authorized, its reference index. Consent to run the import does not grant either write. A standalone import or direct `dnd` dispatch also requires explicit authorization for each destination it touches. In either of those two modes, a player may write a campaign variant or a note built from user-supplied numbers only in an explicitly authorized location for their own notes, within the effective limits. A player seat never renames or relinks a campaign note. If the required note destination is unavailable, stop and report the gap within the audience boundary.
+
+The extractor's `--vault` clash check enumerates Markdown filenames across the vault, even with `--allow`. Before invoking it, require explicit authorization for the full metadata traversal, including restricted paths that would be enumerated, and for using and disclosing its results. Check both the seat's grants and any caller boundaries. If authorization is missing or unclear, do not run the scan or bypass the clash check to write. Ask when clarification could settle it. Otherwise report that the check is blocked. Never open a restricted match.
+
+Before any vault write, complete any vault-required pre-write snapshot of existing edits, only within authorized scope. If the required snapshot cannot be completed or verified, stop before editing.
 
 Search the readable notes for one with the entry's name before importing. If the shared note already exists, link to it and stop.
 
@@ -37,11 +51,12 @@ python3 "$S" --pdf "$PDF" list monsters goblin        # find the exact SRD name
 python3 "$S" --pdf "$PDF" monster "Goblin Warrior"    # preview on stdout
 VAULT="/path/to/vault"
 
-# DM seat only: no boundary
+# Unrestricted DM seat only, after Step 1 authorizes vault-wide filename traversal and writes
 python3 "$S" --pdf "$PDF" monster "Goblin Warrior" --out "$VAULT/reference/bestiary" --vault "$VAULT"
 python3 "$S" --pdf "$PDF" spell "Fireball" --out "$VAULT/reference/spells" --vault "$VAULT"
 
-# Player seat: every --out needs both boundaries. Only clashes the seat may read are named.
+# Player seat, only after Step 1 authorizes the full filename traversal and exact destination.
+# These folders and files are examples. Substitute the authorized paths for this run.
 python3 "$S" --pdf "$PDF" monster "Goblin Warrior" --out "$VAULT/reference/bestiary" --vault "$VAULT" \
   --allow "$VAULT/reference" --allow "$VAULT/campaigns/example/party.md" --allow-write "$VAULT/reference"
 ```
@@ -52,37 +67,37 @@ python3 "$S" --pdf "$PDF" monster "Goblin Warrior" --out "$VAULT/reference/besti
 
 ## Step 4 — Resolve a basename clash
 
-Wikilinks resolve by filename, so two notes may never share a basename. On exit 3, read the clashing note if it is inside the read boundary. A clash the script only counts (outside the boundary) is reported to the user as a clash with a note this seat can't read, and the import stops there. Otherwise:
+Wikilinks resolve by filename, so two notes may never share a basename. On exit 3, read the clashing note if it is inside the read boundary. If the script counts a clash outside the read boundary, stop. Report only what the metadata grant and output audience allow. Otherwise:
 
 - **Same SRD entry already imported:** do nothing; link to the existing note.
 - **A glossary or other reference note with the same name** (`Darkness`, `Darkvision` are both a rule and a spell): re-run with `--suffix " (Spell)"` so the new note is `Darkness (Spell).md`.
-- **A campaign note with the plain name:** the campaign note is the one out of place. Tell the user; rename it to `<Name> (<Campaign>).md` and repoint its links only with their go-ahead.
+- **A campaign note with the plain name:** the campaign note is the one out of place. Tell the user. For a standalone import or direct `dnd` dispatch, a DM may rename it to `<Name> (<Campaign>).md` and repoint its links only with the user’s go-ahead and within the effective read and write boundaries.
 
 ## Step 5 — Keep shared and campaign content apart
 
 The note the script writes is the unmodified SRD entry and belongs in the shared reference folder. Never add campaign prep or edited numbers to it.
 
-When a campaign changes a creature (different HP, an extra trait, a named NPC built on it) or needs prep notes beside the stat block, create a second note in that campaign's bestiary named `<Monster> (<Campaign>).md` containing:
+For a standalone import or direct `dnd` dispatch, when a campaign changes a creature (different HP, an extra trait, a named NPC built on it) or needs prep notes beside the stat block, create a second note only in the destination allowed by Step 1. For a DM with access to the campaign bestiary, name it `<Monster> (<Campaign>).md` containing:
 
 1. the line `*Campaign version. SRD base: [[<Monster>]].*`
 2. a callout: where it appears, scaling for the party size, what is dangerous
 3. a full copy of the stat block with the edits applied, and the edits named in `source:`
 4. the SRD attribution notice from the base note, unchanged, since the copy still carries SRD text
 
-Campaign notes then link to the campaign version: `[[Troll (Homebrew)|Troll]]`. Inside a markdown table, escape the pipe: `[[Troll (Homebrew)\|Troll]]`.
+Update links to the campaign version only in authorized campaign notes and only when the seat may relink them: `[[Troll (Homebrew)|Troll]]`. Inside a markdown table, escape the pipe: `[[Troll (Homebrew)\|Troll]]`.
 
 ## Step 6 — Review what was written
 
-Read the new note before reporting it done.
+Verify the new note within the effective read limits. Report any verification those limits prevent.
 
 - **Warnings on stderr.** `contains a table` means compare that table with the PDF page named in the warning; multi-line cells and prose tables can come out with merged or split cells. `prints a '<X>' stat block with this spell` means the summoned creature's block was left out and any spell text printed after it is missing: extract that text from the PDF page by hand.
 - **Hyphens.** Line-end hyphenation is rejoined against the SRD's own vocabulary. Skim for a wrongly joined or split compound.
 - **Numbers.** Spot-check AC, HP, the six scores and one attack line against the PDF for anything that will be used at the table.
-- **Links.** Add the note to the vault's reference index if it keeps one, and confirm every wikilink in notes touched resolves.
+- **Links.** Add the note to the vault's reference index only when Step 1 authorizes that index edit. Check wikilinks only within the authorized read and metadata scope and report the remaining links as unverified.
 
 ## When the entry is not in the SRD
 
-The script says so and exits 1. Many 2025 Monster Manual creatures (kenku, duergar, mind flayer, intellect devourer) and some 2024 spells are not in the SRD. Stop there: tell the user it isn't SRD content, and don't write a note from memory or fetch one from another source. If the user gives you the numbers from their own book, put that note in the **campaign's** bestiary under its plain name, with `source:` naming what they gave you.
+The script says so and exits 1. Many 2025 Monster Manual creatures (kenku, duergar, mind flayer, intellect devourer) and some 2024 spells are not in the SRD. Stop there: tell the user it isn't SRD content, and don't write a note from memory or fetch one from another source. If the user gives you the numbers from their own book, write it only where Step 1 permits user-supplied notes, under its plain name, with `source:` naming what they gave you.
 
 ## Gotchas
 
