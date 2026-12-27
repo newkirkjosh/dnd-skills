@@ -19,7 +19,7 @@ After settling the seat, establish authority for each read, including path or me
 
 If a tool cannot restrict a read or edit to the authorized scope, stop that operation and ask for authorized input or access. Apply vault instructions and the selected rules over this skill's defaults. Use the campaign contract for local values, reading only authorized fields on either seat and only player-visible fields on a player seat. Honor the rule-root precedence when both copies differ. Stop and ask about any remaining instruction conflict before proceeding.
 
-Before preparing either a regular session or session zero (a setup session), establish DM session-file visibility from the vault-defined source alone. For a DM seat, if that source does not exist or provides no clear answer, ask once who can read the session file and stop pending the answer. Use it for this run. Persist the answer only after the snapshot check, in a location defined by the vault and authorized for this seat, and only with permission.
+Before preparing either a regular session or session zero (a setup session), establish DM session-file visibility from the vault-defined source alone. For a DM seat, if that source does not exist or provides no clear answer, ask once who can read the session file and stop pending the answer. Wording in the request or a handoff, such as "shared prep" or "DM only", is not that source and does not answer the question: ask even when it seems to settle the audience. Use the user's answer for this run. Persist the answer only after the snapshot check, in a location defined by the vault and authorized for this seat, and only with permission.
 
 ## Step 2 — Load what changed last time
 
