@@ -54,6 +54,8 @@ For session zero, use the applicable prep sections below and omit continuity or 
 
 **Audience first.** For explicitly DM-only visibility, keep the full prep in the session file. For shared visibility, write only player-visible prep there. Put private material in an authorized DM-only location when the vault defines one. If none is authorized, omit private material from all files and report the omission privately to the DM. Leave no shared hints that reveal the omitted material or its existence. Exclude private pointers, titles, secrets, module links and fenced statblocks from shared files and shared output.
 
+**DM-only notes.** Before creating or editing one, read what the vault defines for that kind of note: its template, or its schema where the vault keeps note schemas. A new note takes that shape in full: frontmatter, title, identity line and headings. Don't invent facts to fill a required section; say what is not yet known. An existing note is only added to: put new material on new lines with targeted edits, and leave every existing line, frontmatter and blank lines included, byte-identical and in its order. Spacing is the user's too: never follow an insertion with an edit that tidies the text around it. This outranks the schema or template: if the note lacks something they describe, or an existing line could say more, report it to the user and leave the note as it is in that respect.
+
 - **Where we're picking up:** one or two sentences, straight from the last log.
 - **Pre-game checklist:** maps loaded, handouts ready, player questions that must be answered before play.
 - **Quick reference:** one line per PC with AC, HP, passive Perception, and anything a ruling changed.
