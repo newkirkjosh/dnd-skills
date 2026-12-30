@@ -54,8 +54,6 @@ For session zero, use the applicable prep sections below and omit continuity or 
 
 **Audience first.** For explicitly DM-only visibility, keep the full prep in the session file. For shared visibility, write only player-visible prep there. Put private material in an authorized DM-only location when the vault defines one. If none is authorized, omit private material from all files and report the omission privately to the DM. Leave no shared hints that reveal the omitted material or its existence. Exclude private pointers, titles, secrets, module links and fenced statblocks from shared files and shared output.
 
-**DM-only notes.** Before creating or editing one, read what the vault defines for that kind of note: its template, or its schema where the vault keeps note schemas. A new note takes that shape in full: frontmatter, title, identity line and headings. Don't invent facts to fill a required section; say what is not yet known. An existing note is only added to: put new material on new lines with targeted edits, and leave every existing line, frontmatter and blank lines included, byte-identical and in its order. Spacing is the user's too: never follow an insertion with an edit that tidies the text around it. This outranks the schema or template: if the note lacks something they describe, or an existing line could say more, report it to the user and leave the note as it is in that respect.
-
 - **Where we're picking up:** one or two sentences, straight from the last log.
 - **Pre-game checklist:** maps loaded, handouts ready, player questions that must be answered before play.
 - **Quick reference:** one line per PC with AC, HP, passive Perception, and anything a ruling changed.
@@ -65,6 +63,16 @@ For session zero, use the applicable prep sections below and omit continuity or 
 - **If they go off-track:** two or three likely detours, each one line, plus a few ready names.
 - **Target stopping point:** where to end, with an earlier and a later fallback.
 - **Secrets:** a PC's secret from the party goes under a DM-only callout when just the DM can read this file, otherwise follow the authorized DM-only destination or private omission rule above. Deliver private details only to the DM.
+
+**Separate DM notes.** This covers DM-only notes kept apart from the session file, such as chapter prep. Session files are not covered: they follow the opening of this step, whoever can read them. Before creating or editing one, read what the vault defines for that kind of note: its template, or its schema where the vault keeps note schemas. A new note takes that shape in full: frontmatter, title, identity line and headings. Don't invent facts to fill a required section; say what is not yet known.
+
+An existing note is only added to. Its lines are the user's, blank lines and frontmatter included, and a template or schema never justifies changing them: report what the note lacks (Step 6) and leave it that way. A small tidy-up after an insertion is easy to miss, so check with the bundled script:
+
+1. Before the first edit: `python3 -I "<this skill's folder>/scripts/keep_lines.py" save "<note>"` prints the path of a copy.
+2. Add the new material on new lines.
+3. After the last edit: `python3 -I "<this skill's folder>/scripts/keep_lines.py" check "<copy>" "<note>"`. On a failure, put the listed lines back and check again until it passes. If you can't get it to pass, use `restore "<copy>" "<note>"` and report that the note was not updated. Any later edit needs another check.
+
+If the script can't run (it needs Python 3.9+), leave the existing note unedited and give the DM the new material in the report.
 
 ### Player prep contains
 
@@ -93,6 +101,8 @@ Check every wikilink written within the authorized read and metadata scope. Repo
 ## Step 6 — Report
 
 Apply the audience constraints to the report, including any omissions. State the file written, the assumptions made (date, who is attending, where play resumes), the gaps found in Step 5, and the questions that need the user, one topic at a time with the most session-critical first.
+
+For each existing separate DM note you added to or meant to, add a line `Missing from <note>:` naming every required item it lacks, spelled exactly as the template or schema spells it (a heading, a frontmatter key, the identity line), or `nothing`.
 
 ## Gotchas
 
