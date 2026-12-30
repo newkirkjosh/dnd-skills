@@ -27,7 +27,7 @@ On a DM seat, also read the party and active-thread notes defined by the vault w
 
 The date is the filename (`sessions/YYYY-MM-DD.md`). Take it from the notes, the schedule, or an existing file with Prep and no Log (on a player seat, only from what that seat may read: the notes, a visible schedule, Log halves); ask when those don't settle it.
 
-- **File exists:** edit `# Log` and correct only the `session`, `in_game_date` and `absent` YAML keys when supported by evidence. Preserve all other bytes, including Prep, other YAML keys, and surrounding formatting.
+- **File exists:** edit `# Log` and correct only the `session`, `in_game_date` and `absent` YAML keys when supported by evidence. Leave out a key you have no value for rather than writing it blank (nobody missed: no `absent`). Preserve all other bytes, including Prep, other YAML keys, and surrounding formatting.
 - **No file:** create it using the vault's session format and template, set only Log's own metadata, and leave Prep empty.
 - **Older layout:** use the existing play-log area outside Prep without migrating it. Substantive grandfathered whole-file play counts as Log. On a player seat, proceed only when the older file is clearly the user's own log and the play area is readable without exposing private material. Otherwise stop and ask.
 
